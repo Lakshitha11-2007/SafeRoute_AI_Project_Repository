@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeRoute AI | Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #172b45;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 255px;
+    background: #10243e;
+    color: white;
+    padding: 28px 18px;
+    flex-shrink: 0;
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: bold;
+    color: #2dd4bf;
+    margin-bottom: 12px;
+}
+
+.brand-sub {
+    color: #94a9c2;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 45px;
+}
+
+.menu-title {
+    color: #7890aa;
+    font-size: 11px;
+    margin: 20px 12px 12px;
+    letter-spacing: 1px;
+}
+
+.nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #cbd5e1;
+    padding: 14px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: #1e3a5f;
+    color: #ffffff;
+}
+
+.nav a.active {
+    border-left: 4px solid #2dd4bf;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.welcome h1 {
+    font-size: 27px;
+    color: #10243e;
+}
+
+.welcome p {
+    color: #7b8ba0;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.top-button {
+    background: #0d9488;
+    color: white;
+    text-decoration: none;
+    padding: 13px 19px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.top-button:hover {
+    background: #0f766e;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(120deg, #10243e, #1b4965);
+    padding: 30px;
+    border-radius: 17px;
+    color: white;
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 8px 22px rgba(16,36,62,0.12);
+}
+
+.hero h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #c5d6e6;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.hero-icon {
+    font-size: 65px;
+}
+
+/* STATS */
+.section-heading {
+    font-size: 19px;
+    margin-bottom: 18px;
+    color: #10243e;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 13px;
+    box-shadow: 0 3px 14px rgba(15,23,42,0.04);
+    border: 1px solid #edf1f6;
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 21px;
+    margin-bottom: 17px;
+}
+
+.icon-blue { background: #e0edff; }
+.icon-yellow { background: #fff2cf; }
+.icon-green { background: #dcfce7; }
+.icon-red { background: #ffe4e6; }
+
+.stat-card h2 {
+    font-size: 29px;
+    color: #10243e;
+    margin-bottom: 7px;
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: #8290a3;
+}
+
+/* RECENT REPORTS */
+.content-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 14px rgba(15,23,42,0.04);
+    margin-bottom: 25px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.card-header h3 {
+    font-size: 17px;
+}
+
+.view-link {
+    color: #0d9488;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 570px;
+}
+
+th, td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #edf1f6;
+    font-size: 13px;
+}
+
+th {
+    color: #8290a3;
+    background: #f8fafc;
+}
+
+td {
+    color: #334155;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.open {
+    background: #fff2cf;
+    color: #a16207;
+}
+
+.resolved {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    padding: 20px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1050px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 75px;
+        padding: 18px 7px;
+    }
+
+    .brand {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .brand-sub,
+    .menu-title {
+        display: none;
+    }
+
+    .nav a {
+        font-size: 10px;
+        padding: 12px 4px;
+        text-align: center;
+        display: block;
+    }
+
+    .main {
+        padding: 18px 12px;
+    }
+
+    .welcome h1 {
+        font-size: 21px;
+    }
+
+    .hero {
+        padding: 21px;
+    }
+
+    .hero h2 {
+        font-size: 20px;
+    }
+
+    .hero-icon {
+        font-size: 40px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 23px;
+    }
+
+    .content-card {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="brand">🛡 SafeRoute AI</div>
+    <div class="brand-sub">SMART ROAD SAFETY</div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <nav class="nav">
+        <a href="index.html" class="active">▦ Dashboard</a>
+        <a href="pages/new-report.html">＋ New Report</a>
+        <a href="pages/reports.html">▤ All Reports</a>
+    </nav>
+
+    <div class="menu-title">SYSTEM</div>
+
+    <nav class="nav">
+        <a href="pages/reports.html">◉ Manage Reports</a>
+    </nav>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <header class="topbar">
+        <div class="welcome">
+            <h1>Dashboard Overview</h1>
+            <p>Welcome to your intelligent road safety monitoring system.</p>
+        </div>
+
+        <a href="pages/new-report.html" class="top-button">
+            + Report Hazard
+        </a>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div>
+            <h2>Making Roads Safer Together</h2>
+            <p>
+                Monitor road hazards, manage safety reports
+                and track resolution progress from one place.
+            </p>
+        </div>
+
+        <div class="hero-icon">🛡️</div>
+    </section>
+
+    <!-- STATISTICS -->
+    <h3 class="section-heading">Safety Statistics</h3>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon icon-blue">▤</div>
+            <h2 id="total">0</h2>
+            <p>Total Reports</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon icon-yellow">⚠️</div>
+            <h2 id="openCount">0</h2>
+            <p>Open Reports</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon icon-green">✓</div>
+            <h2 id="resolvedCount">0</h2>
+            <p>Resolved Reports</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon icon-red">!</div>
+            <h2 id="highCount">0</h2>
+            <p>High Risk Reports</p>
+        </div>
+
+    </section>
+
+    <!-- RECENT REPORTS -->
+    <section class="content-card">
+
+        <div class="card-header">
+            <h3>Recent Hazard Reports</h3>
+            <a href="pages/reports.html" class="view-link">
+                View All Reports →
+            </a>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Location</th>
+                        <th>Hazard Type</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recentReports">
+                    <tr>
+                        <td colspan="5" class="empty">
+                            Loading reports...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        SafeRoute AI © 2026 | Smart Road Safety Management System
+    </footer>
+
+</main>
+</div>
+
+<script>
+async function loadDashboard() {
+
+    const table = document.getElementById("recentReports");
+
+    try {
+
+        const response = await fetch("/api/reports");
+
+        if (!response.ok) {
+            throw new Error("Unable to load reports");
+        }
+
+        const reports = await response.json();
+
+        document.getElementById("total").textContent =
+            reports.length;
+
+        document.getElementById("openCount").textContent =
+            reports.filter(r => r.status === "Open").length;
+
+        document.getElementById("resolvedCount").textContent =
+            reports.filter(r => r.status === "Resolved").length;
+
+        document.getElementById("highCount").textContent =
+            reports.filter(r => r.severity === "High").length;
+
+        table.innerHTML = "";
+
+        if (reports.length === 0) {
+            table.innerHTML =
+                '<tr><td colspan="5" class="empty">No reports available yet.</td></tr>';
+            return;
+        }
+
+        reports.slice(0, 5).forEach(report => {
+
+            const row = document.createElement("tr");
+
+            const values = [
+                report.id,
+                report.location,
+                report.type,
+                report.severity
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value ?? "";
+                row.appendChild(cell);
+            });
+
+            const statusCell = document.createElement("td");
+            const badge = document.createElement("span");
+
+            badge.className =
+                "status " +
+                (report.status === "Resolved" ? "resolved" : "open");
+
+            badge.textContent = report.status || "Open";
+
+            statusCell.appendChild(badge);
+            row.appendChild(statusCell);
+
+            table.appendChild(row);
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        table.innerHTML =
+            '<tr><td colspan="5" class="empty">Unable to load dashboard data. Please check Flask server.</td></tr>';
+    }
+}
+
+loadDashboard();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Report | SafeRoute AI</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: #10243e;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+            color: #2dd4bf;
+            margin-bottom: 40px;
+        }
+
+        .nav a {
+            display: block;
+            color: #cbd5e1;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .nav a.active,
+        .nav a:hover {
+            background: #1e3a5f;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px;
+        }
+
+        h1 { color: #10243e; }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            max-width: 800px;
+            box-shadow: 0 4px 15px rgba(15,23,42,.06);
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        button {
+            background: #0d9488;
+            color: white;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover { background: #0f766e; }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #0d9488;
+            text-decoration: none;
+        }
+
+        #message {
+            margin-top: 15px;
+            color: #0f766e;
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                width: 75px;
+                padding: 15px 8px;
+            }
+
+            .brand { font-size: 12px; }
+
+            .nav a {
+                font-size: 11px;
+                padding: 10px 5px;
+                text-align: center;
+            }
+
+            .main { padding: 18px 12px; }
+            .form-card { padding: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">🛡 SafeRoute AI</div>
+
+        <nav class="nav">
+            <a href="../index.html">Dashboard</a>
+            <a href="new-report.html">New Report</a>
+            <a href="reports.html" class="active">All Reports</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <h1>Edit Hazard Report</h1>
+
+        <p class="subtitle">
+            Update the existing road hazard information.
+        </p>
+
+        <section class="form-card">
+
+            <form id="editForm">
+
+                <div class="form-group">
+                    <label for="location">Location *</label>
+                    <input type="text" id="location" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="hazard">Hazard Type *</label>
+                    <select id="hazard" required>
+                        <option value="">Select hazard</option>
+                        <option value="Pothole">Pothole</option>
+                        <option value="Accident">Accident</option>
+                        <option value="Road Damage">Road Damage</option>
+                        <option value="Water Logging">Water Logging</option>
+                        <option value="Traffic">Traffic</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="severity">Severity *</label>
+                    <select id="severity" required>
+                        <option value="">Select severity</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description"></textarea>
+                </div>
+
+                <button type="submit">Update Report</button>
+
+                <p id="message"></p>
+
+            </form>
+
+            <a href="reports.html" class="back-link">
+                ← Back to All Reports
+            </a>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+const reportId = new URLSearchParams(window.location.search).get("id");
+
+const form = document.getElementById("editForm");
+const message = document.getElementById("message");
+
+async function loadReport() {
+    if (!reportId || !/^\d+$/.test(reportId)) {
+        message.textContent = "Invalid report ID.";
+        form.querySelector("button").disabled = true;
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/reports");
+
+        if (!response.ok) throw new Error();
+
+        const reports = await response.json();
+
+        const report = reports.find(
+            item => String(item.id) === reportId
+        );
+
+        if (!report) {
+            message.textContent = "Report not found.";
+            form.querySelector("button").disabled = true;
+            return;
+        }
+
+        document.getElementById("location").value = report.location;
+        document.getElementById("hazard").value = report.type;
+        document.getElementById("severity").value = report.severity;
+        document.getElementById("description").value =
+            report.description || "";
+
+    } catch (error) {
+        message.textContent = "Unable to load report.";
+    }
+}
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const reportData = {
+        location: document.getElementById("location").value.trim(),
+        type: document.getElementById("hazard").value,
+        severity: document.getElementById("severity").value,
+        description: document.getElementById("description").value.trim()
+    };
+
+    try {
+        const response = await fetch("/api/reports/" + reportId, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(reportData)
+        });
+
+        if (!response.ok) {
+            throw new Error();
+        }
+
+        alert("Report updated successfully!");
+
+        window.location.href = "reports.html";
+
+    } catch (error) {
+        message.textContent = "Unable to update report.";
+    }
+});
+
+loadReport();
+</script>
+
+</body>
+</html>

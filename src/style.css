@@ -1,0 +1,19 @@
+.filter-box {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.filter-box input,
+.filter-box select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+    .filter-box {
+        grid-template-columns: 1fr;
+    }
+}

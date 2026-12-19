@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Hazard Report | SafeRoute AI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: #10243e;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+            color: #2dd4bf;
+            margin-bottom: 40px;
+        }
+
+        .nav a {
+            display: block;
+            color: #cbd5e1;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .nav a.active,
+        .nav a:hover {
+            background: #1e3a5f;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px;
+        }
+
+        h1 {
+            color: #10243e;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            max-width: 850px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: #0d9488;
+            color: white;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .submit-btn:hover {
+            background: #0f766e;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #0d9488;
+            text-decoration: none;
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                width: 75px;
+                padding: 15px 8px;
+            }
+
+            .brand {
+                font-size: 12px;
+            }
+
+            .nav a {
+                font-size: 11px;
+                padding: 10px 5px;
+                text-align: center;
+            }
+
+            .main {
+                padding: 18px 12px;
+            }
+
+            .form-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">🛡 SafeRoute AI</div>
+
+        <nav class="nav">
+            <a href="../index.html">Dashboard</a>
+            <a href="new-report.html" class="active">New Report</a>
+            <a href="reports.html">All Reports</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <h1>Report a Road Hazard</h1>
+        <p class="subtitle">
+            Help improve road safety by reporting a hazard.
+        </p>
+
+        <section class="form-card">
+
+            <form id="newReportForm">
+
+                <div class="form-group">
+                    <label for="location">Location *</label>
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Enter road or area location"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="hazard">Hazard Type *</label>
+                    <select id="hazard" required>
+                        <option value="">Select hazard type</option>
+                        <option value="Pothole">Pothole</option>
+                        <option value="Accident">Accident</option>
+                        <option value="Road Damage">Road Damage</option>
+                        <option value="Water Logging">Water Logging</option>
+                        <option value="Traffic">Traffic</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="severity">Severity *</label>
+                    <select id="severity" required>
+                        <option value="">Select severity</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        placeholder="Describe the road hazard..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="photo">Upload Photo (Optional)</label>
+                    <input type="file" id="photo" accept="image/*">
+                    <div id="preview"></div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Hazard Report
+                </button>
+
+            </form>
+
+            <a href="../index.html" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+const form = document.getElementById("newReportForm");
+const photo = document.getElementById("photo");
+const preview = document.getElementById("preview");
+
+photo.addEventListener("change", function () {
+    preview.innerHTML = "";
+
+    const file = photo.files[0];
+
+    if (file) {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        img.style.maxWidth = "180px";
+        img.style.marginTop = "10px";
+        img.style.borderRadius = "8px";
+
+        preview.appendChild(img);
+    }
+});
+
+form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const reportData = {
+        location: document.getElementById("location").value.trim(),
+        type: document.getElementById("hazard").value,
+        severity: document.getElementById("severity").value,
+        description: document.getElementById("description").value.trim()
+    };
+
+    try {
+        const response = await fetch("/api/reports", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(reportData)
+        });
+
+        if (!response.ok) {
+            throw new Error("Report submission failed");
+        }
+
+        alert("Hazard report submitted successfully!");
+
+        form.reset();
+        preview.innerHTML = "";
+
+        window.location.href = "reports.html";
+
+    } catch (error) {
+        console.error(error);
+        alert("Unable to submit report. Please try again.");
+    }
+});
+</script>
+
+</body>
+</html>

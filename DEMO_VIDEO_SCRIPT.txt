@@ -1,0 +1,22 @@
+SafeRoute AI — 2-minute demo narration
+
+0:00–0:15 | Introduction
+"Hello. Our project is SafeRoute AI, an AI-powered road hazard detection and smart safety alert system. It aims to make road hazard information easier to report, review and share."
+
+0:15–0:40 | Dashboard
+"This dashboard shows sample reports such as potholes, damaged roads, poor lighting and waterlogging. The severity labels help demonstrate how reports can be prioritized."
+
+0:40–1:15 | Submit a report
+"I will add a new report by entering a location, selecting a hazard type and severity, and optionally choosing a road photo. When I submit, the report appears at the top of the dashboard. This is a local front-end demo."
+
+1:15–1:40 | Explain AI plan
+"In the next stage, a trained image model will analyze uploaded road images and suggest categories such as pothole or damaged road. Reports will be reviewed before being treated as verified hazards."
+
+1:40–2:00 | Closing
+"SafeRoute AI aims to support community awareness and road maintenance prioritization. The current prototype uses sample data; live AI, verified maps and alerts are planned and will require further development. Thank you."
+
+Recording checklist:
+- Open src/index.html in a browser.
+- Show dashboard, add one sample report, show the updated report.
+- Keep the recording under 2 minutes.
+- Do not claim that AI detection or live alerts are already working.
